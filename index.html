@@ -1,0 +1,463 @@
+<!DOCTYPE html>
+<html lang="pt-PT">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Para Thauany ❤️</title>
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html, body {
+            width: 100%;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-color: #14070d;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-image: linear-gradient(rgba(14, 5, 10, 0.52), rgba(14, 5, 10, 0.62)), url('fundo.jpg');
+            background-repeat: no-repeat;
+            background-position: center center;
+            background-size: cover;
+            background-attachment: fixed;
+            color: #fff;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 20px;
+            position: relative;
+        }
+
+        #welcomeScreen {
+            position: fixed;
+            inset: 0;
+            width: 100vw;
+            height: 100vh;
+            background: rgba(16, 6, 11, 0.78);
+            z-index: 999;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 24px;
+        }
+
+        .envelope-icon {
+            font-size: 64px;
+            margin-bottom: 16px;
+        }
+
+        .welcome-title {
+            font-size: 26px;
+            color: #ffb3c6;
+            margin-bottom: 10px;
+            font-weight: 700;
+        }
+
+        .welcome-sub {
+            font-size: 14px;
+            color: #f3e6ea;
+            margin-bottom: 28px;
+        }
+
+        .btn-abrir {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: #fff;
+            border: none;
+            border-radius: 50px;
+            padding: 16px 36px;
+            font-size: 16px;
+            font-weight: 700;
+            cursor: pointer;
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.55);
+        }
+
+        .music-toggle {
+            position: fixed;
+            top: 16px;
+            right: 16px;
+            z-index: 50;
+            background: rgba(26, 11, 18, 0.88);
+            color: #ffb3c6;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            border-radius: 50px;
+            padding: 8px 14px;
+            font-size: 12px;
+            font-weight: 700;
+            cursor: pointer;
+            display: none;
+        }
+
+        /* Escondido até clicar em "Abrir carta" para não aparecer texto no fundo */
+        .card {
+            display: none;
+            background: rgba(26, 11, 18, 0.82);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 24px;
+            padding: 32px 24px;
+            max-width: 520px;
+            width: 100%;
+            margin: auto;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.7);
+            text-align: center;
+            position: relative;
+            z-index: 2;
+        }
+
+        .heart-icon {
+            font-size: 40px;
+            margin-bottom: 12px;
+            display: inline-block;
+        }
+
+        h1 {
+            font-size: 28px;
+            color: #ffb3c6;
+            margin-bottom: 20px;
+        }
+
+        .message {
+            font-size: 15px;
+            line-height: 1.72;
+            color: #f3e6ea;
+            text-align: left;
+            margin-bottom: 24px;
+        }
+
+        .message p {
+            margin-bottom: 14px;
+        }
+
+        .question {
+            font-size: 21px;
+            font-weight: 700;
+            color: #fff;
+            margin: 24px 0 8px 0;
+        }
+
+        .sub-instruction {
+            font-size: 13px;
+            color: #ffb3c6;
+            margin-bottom: 24px;
+        }
+
+        .buttons-container {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 20px;
+            min-height: 60px;
+            flex-wrap: wrap;
+        }
+
+        .choice-btn {
+            padding: 14px 36px;
+            font-size: 16px;
+            font-weight: 700;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        #btnSim {
+            background: linear-gradient(45deg, #ff4d6d, #ff758f);
+            color: #fff;
+            box-shadow: 0 8px 25px rgba(255, 77, 109, 0.5);
+            z-index: 10;
+        }
+
+        #btnNao {
+            background: rgba(255, 255, 255, 0.18);
+            color: #eee;
+            border: 1px solid rgba(255, 255, 255, 0.3);
+            z-index: 9;
+        }
+
+        #celebration {
+            display: none;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .celebration-title {
+            font-size: 28px;
+            color: #ff8fa3;
+            margin-bottom: 16px;
+            font-weight: 700;
+        }
+
+        .celebration-text {
+            font-size: 16px;
+            line-height: 1.6;
+            color: #fff;
+            margin-bottom: 24px;
+        }
+
+        .whatsapp-btn {
+            background: #25D366;
+            color: #fff;
+            text-decoration: none;
+            padding: 14px 28px;
+            border-radius: 50px;
+            font-weight: 700;
+            font-size: 15px;
+            display: inline-block;
+        }
+
+        .floating-heart {
+            position: fixed;
+            top: -10vh;
+            font-size: 24px;
+            animation: fall linear forwards;
+            z-index: 1;
+            pointer-events: none;
+        }
+
+        @keyframes fall {
+            to {
+                transform: translateY(110vh) rotate(360deg);
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <audio id="bgMusic" src="musica1.mp3" loop preload="auto"></audio>
+
+    <div id="welcomeScreen">
+        <div class="envelope-icon">💌</div>
+        <div class="welcome-title">Uma mensagem para Thauany</div>
+        <div class="welcome-sub">Aumente o volume e toque abaixo</div>
+        <button id="btnAbrirCarta" class="btn-abrir" type="button">Abrir carta ❤️</button>
+    </div>
+
+    <button id="musicToggle" class="music-toggle" type="button">🎵 Som: Ligado</button>
+
+    <div id="mainCard" class="card">
+        <div id="proposalContent">
+            <div class="heart-icon">❤️</div>
+            <h1>Morena,</h1>
+
+            <div class="message">
+                <p>Hoje é um dia especial, tenha certeza que sim, o mais especial de todos, dia que irá marcar nossas vidas. Sei que demorou, por muitas coisas passamos e vivemos juntos, e de todas elas não me arrependo de nenhuma. Deus sabe do imenso carinho, do imenso prazer que tenho em você, e como você bem sabe, você é incrível.</p>
+
+                <p>E hoje é dia, dia de concretizar o que um dia foi sonhado, o que um dia foi orado, o que um dia foi propósito — e propósito respondido e confirmado de diversas maneiras, de formas que não conseguimos compreender. Como resultado de lutas e batalhas cotidianas, temos o sim de Deus e Seus projetos para nós. Creio que Deus lá de Seu trono já nos diz “SIM”, agora só falta você.</p>
+            </div>
+
+            <div class="question">Enfim, você gostaria de namorar comigo?</div>
+            <div class="sub-instruction">Marque sim para sim e não para não.</div>
+
+            <div class="buttons-container">
+                <button id="btnSim" class="choice-btn" type="button">Sim ❤️</button>
+                <button id="btnNao" class="choice-btn" type="button">Não</button>
+            </div>
+        </div>
+
+        <div id="celebration">
+            <div class="heart-icon">💍❤️</div>
+            <div class="celebration-title">Ela disse SIM!</div>
+            <p class="celebration-text">
+                Thauany &amp; Ryan ❤️<br><br>
+                O melhor capítulo da nossa história começa agora! Estou enviando a confirmação para o Ryan...
+            </p>
+            <a id="wppManualLink" href="#" class="whatsapp-btn" target="_blank" rel="noopener noreferrer">Confirmar no WhatsApp 💬</a>
+        </div>
+    </div>
+
+    <script>
+        // ==========================================
+        // CONFIGURAÇÕES DO RYAN
+        // ==========================================
+        var NTFY_TOPIC = "SEU_TOPICO_SECRETO_AQUI";
+        var SEU_WHATSAPP = "5581991550895";
+        var MENSAGEM_WHATSAPP = "SIM! Eu aceito namorar com você, Ryan! ❤️💍";
+        var MAX_FUGAS = 20;
+
+        // ==========================================
+        // CONTROLE DE ÁUDIO E TELA INICIAL
+        // ==========================================
+        function abrirCarta() {
+            try {
+                var welcome = document.getElementById("welcomeScreen");
+                var card = document.getElementById("mainCard");
+                var toggle = document.getElementById("musicToggle");
+
+                if (welcome) welcome.style.display = "none";
+                if (card) card.style.display = "block";
+                if (toggle) toggle.style.display = "block";
+
+                var audio = document.getElementById("bgMusic");
+                if (audio) {
+                    audio.volume = 0.8;
+                    var promessa = audio.play();
+                    if (promessa && typeof promessa.catch === "function") {
+                        promessa.catch(function () {
+                            if (toggle) toggle.textContent = "🔇 Som: Pausado";
+                        });
+                    }
+                }
+            } catch (err) {}
+        }
+
+        function alternarMusica() {
+            try {
+                var audio = document.getElementById("bgMusic");
+                var btn = document.getElementById("musicToggle");
+                if (!audio || !btn) return;
+
+                if (audio.paused) {
+                    var promessa = audio.play();
+                    btn.textContent = "🎵 Som: Ligado";
+                    if (promessa && typeof promessa.catch === "function") {
+                        promessa.catch(function () {
+                            btn.textContent = "🔇 Som: Pausado";
+                        });
+                    }
+                } else {
+                    audio.pause();
+                    btn.textContent = "🔇 Som: Pausado";
+                }
+            } catch (err) {}
+        }
+
+        // ==========================================
+        // FUGA DO BOTÃO "NÃO" (SOME APÓS 20 TENTATIVAS)
+        // ==========================================
+        var contadorFugas = 0;
+        var ultimoMovimento = 0;
+
+        function fugirBotao(e) {
+            try {
+                if (e && typeof e.preventDefault === "function") {
+                    e.preventDefault();
+                }
+
+                var agora = Date.now();
+                if (agora - ultimoMovimento < 120) return;
+                ultimoMovimento = agora;
+
+                var btnNao = document.getElementById("btnNao");
+                if (!btnNao) return;
+
+                contadorFugas += 1;
+
+                if (contadorFugas >= MAX_FUGAS) {
+                    btnNao.style.display = "none";
+                    return;
+                }
+
+                btnNao.style.position = "fixed";
+
+                var larguraTela = window.innerWidth || document.documentElement.clientWidth || 360;
+                var alturaTela = window.innerHeight || document.documentElement.clientHeight || 640;
+                var larguraBtn = btnNao.offsetWidth || 90;
+                var alturaBtn = btnNao.offsetHeight || 48;
+
+                var margem = 20;
+                var maxX = Math.max(margem, larguraTela - larguraBtn - margem);
+                var maxY = Math.max(margem, alturaTela - alturaBtn - margem);
+
+                var novoX = Math.floor(margem + Math.random() * Math.max(1, maxX - margem));
+                var novoY = Math.floor(margem + Math.random() * Math.max(1, maxY - margem));
+
+                btnNao.style.left = novoX + "px";
+                btnNao.style.top = novoY + "px";
+            } catch (err) {}
+        }
+
+        // ==========================================
+        // CONFIRMAÇÃO, NTFY E WHATSAPP
+        // ==========================================
+        var chuvaAtiva = false;
+
+        function iniciarChuvaCoracoes() {
+            if (chuvaAtiva) return;
+            chuvaAtiva = true;
+
+            setInterval(function () {
+                try {
+                    var heart = document.createElement("div");
+                    heart.className = "floating-heart";
+                    heart.textContent = "❤️";
+                    heart.style.left = Math.floor(Math.random() * 96) + "vw";
+                    heart.style.animationDuration = (Math.random() * 2 + 3).toFixed(1) + "s";
+                    document.body.appendChild(heart);
+
+                    setTimeout(function () {
+                        if (heart && heart.parentNode) {
+                            heart.parentNode.removeChild(heart);
+                        }
+                    }, 5000);
+                } catch (err) {}
+            }, 300);
+        }
+
+        function aceitarPedido() {
+            try {
+                if (NTFY_TOPIC && NTFY_TOPIC !== "SEU_TOPICO_SECRETO_AQUI" && typeof fetch === "function") {
+                    fetch("https://ntfy.sh/" + encodeURIComponent(NTFY_TOPIC), {
+                        method: "POST",
+                        body: "Thauany acabou de clicar em SIM no seu pedido de namoro! ❤️💍",
+                        headers: {
+                            "Title": "ELA DISSE SIM!",
+                            "Priority": "urgent"
+                        }
+                    }).catch(function () {});
+                }
+            } catch (err) {}
+
+            try {
+                var proposal = document.getElementById("proposalContent");
+                var btnNao = document.getElementById("btnNao");
+                var celebration = document.getElementById("celebration");
+
+                if (proposal) proposal.style.display = "none";
+                if (btnNao) btnNao.style.display = "none";
+                if (celebration) celebration.style.display = "flex";
+            } catch (err) {}
+
+            iniciarChuvaCoracoes();
+
+            var numeroLimpo = String(SEU_WHATSAPP || "").replace(/\D/g, "");
+            var urlWhatsapp = "https://wa.me/" + numeroLimpo + "?text=" + encodeURIComponent(MENSAGEM_WHATSAPP);
+
+            var linkManual = document.getElementById("wppManualLink");
+            if (linkManual) {
+                linkManual.setAttribute("href", urlWhatsapp);
+            }
+
+            setTimeout(function () {
+                try {
+                    window.open(urlWhatsapp, "_blank", "noopener,noreferrer");
+                } catch (err) {}
+            }, 2000);
+        }
+
+        (function inicializarEventos() {
+            var btnAbrir = document.getElementById("btnAbrirCarta");
+            var btnMusica = document.getElementById("musicToggle");
+            var btnSim = document.getElementById("btnSim");
+            var btnNao = document.getElementById("btnNao");
+
+            if (btnAbrir) btnAbrir.addEventListener("click", abrirCarta);
+            if (btnMusica) btnMusica.addEventListener("click", alternarMusica);
+            if (btnSim) btnSim.addEventListener("click", aceitarPedido);
+
+            if (btnNao) {
+                btnNao.addEventListener("mouseover", fugirBotao);
+                btnNao.addEventListener("touchstart", fugirBotao, { passive: false });
+                btnNao.addEventListener("click", fugirBotao);
+            }
+        })();
+    </script>
+</body>
+</html>
